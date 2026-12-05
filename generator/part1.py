@@ -50,7 +50,7 @@ def header(cur):
         else: links+=f'<a href="{h}"{ac}>{l}</a>'
     msub=''.join(f'<a href="services/{s["slug"]}.html">{E(s["name"])}</a>' for s in S)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="{E(NAME)} home"><img src="img/emblem.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a>
+<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="{E(NAME)} home"><img src="img/emblem-light.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
 <div class="hd-r"><span class="status" data-status>Open 8 AM–12 AM</span><span class="batt" aria-hidden="true"><i><b></b></i><span data-batt>0%</span></span>{btn_text('lt t','Text')}{btn_call('or','Call')}<button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu">{IC["menu"]}</button></div></div></header>
 <nav class="mnav" id="mnav" aria-label="Mobile"><a href="index.html">Home</a><button class="acc" type="button" aria-expanded="false">Services ▾</button><div class="sub" hidden><a href="services.html">All services</a>{msub}</div><a href="reviews.html">Reviews</a><a href="photos.html">Photos</a><a href="service-area.html">Service Area</a><a href="contact.html">Contact</a><div class="ctas">{btn_call()}{btn_text()}</div><p class="status" data-status style="margin-top:14px">Open 8 AM–12 AM</p></nav>'''

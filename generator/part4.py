@@ -14,7 +14,7 @@ def seo():
 def assets():
     os.makedirs(OUT+'/img',exist_ok=True)
     for f in os.listdir(SRC+'/img'): shutil.copy(SRC+'/img/'+f,OUT+'/img/'+f)
-    for f in ['emblem.svg','favicon.svg','favicon-16.png','favicon-32.png','favicon-180.png','favicon-192.png','favicon-512.png','favicon.ico','logo-h-light.png','logo-h-light.svg','logo-h-dark.svg']:
+    for f in ['emblem.svg','emblem-light.svg','favicon.svg','favicon-16.png','favicon-32.png','favicon-180.png','favicon-192.png','favicon-512.png','favicon.ico','logo-h-light.png','logo-h-light.svg','logo-h-dark.svg']:
         shutil.copy('logo/'+f,OUT+'/img/'+f)
     shutil.copy('logo/favicon.ico',OUT+'/favicon.ico')
     shutil.copy(SRC+'/styles.css',OUT+'/styles.css'); shutil.copy(SRC+'/script.js',OUT+'/script.js')
