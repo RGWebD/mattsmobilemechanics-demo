@@ -23,7 +23,7 @@ def assets():
     shutil.copy(SRC+'/styles.css',OUT+'/styles.css'); shutil.copy(SRC+'/script.js',OUT+'/script.js')
     # OG image
     from PIL import Image
-    og=Image.new('RGB',(1200,630),'#101318'); ph=Image.open(SRC+'/img/porsche.webp').convert('RGB')
+    og=Image.new('RGB',(1200,630),'#0B0B0C'); ph=Image.open(SRC+'/img/porsche.webp').convert('RGB')
     ph=ph.resize((630,840)); og.paste(ph.crop((0,105,630,735)),(570,0))
     import cairosvg, io
     lg=Image.open(io.BytesIO(cairosvg.svg2png(url='logo/logo-stacked-dark.svg',output_width=420))).convert('RGBA'); og.paste(lg,(70,(630-lg.height)//2),lg)

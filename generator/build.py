@@ -50,12 +50,12 @@ def header(cur):
         else: links+=f'<a href="{h}"{ac}>{l}</a>'
     msub=''.join(f'<a href="services/{s["slug"]}.html">{E(s["name"])}</a>' for s in S)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="{E(NAME)} home"><img src="img/emblem-light.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a>
+<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="{E(NAME)} home"><img src="img/emblem.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
 <div class="hd-r"><span class="status" data-status>Open 8 AM–12 AM</span><span class="batt" aria-hidden="true"><i><b></b></i><span data-batt>0%</span></span>{btn_text('lt t','Text')}{btn_call('or','Call')}<button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu">{IC["menu"]}</button></div></div></header>
 <nav class="mnav" id="mnav" aria-label="Mobile"><a href="index.html">Home</a><button class="acc" type="button" aria-expanded="false">Services ▾</button><div class="sub" hidden><a href="services.html">All services</a>{msub}</div><a href="reviews.html">Reviews</a><a href="photos.html">Photos</a><a href="service-area.html">Service Area</a><a href="about.html">About</a><a href="contact.html">Contact</a><div class="ctas">{btn_call()}{btn_text()}</div><p class="status" data-status style="margin-top:14px">Open 8 AM–12 AM</p></nav>'''
 def icostyle(i):
-    pal=[('#FF7A45','#E03C0A'),('#F7F5F1','#C9C3B8'),('#2A303A','#101318'),('#2EC4B6','#14877D'),('#3BDB86','#1E9E5A'),('#8A9099','#4A5059'),('#5AB8F0','#1C6FB0'),('#FF5A5F','#C81E2B')]
+    pal=[('#FF4D4D','#B81818'),('#F2F2F2','#B4B4B9'),('#3A3A3F','#141416'),('#C81E2B','#6E0F15'),('#8A8A90','#45454B'),('#E12929','#7A1010'),('#5A5A61','#1F1F22'),('#FF6B5A','#B7231A')]
     a,b=pal[i%8]; col='color:#101318;' if i==1 else ''
     return f'--a1:{a};--a2:{b};{col}'
 def footer():
@@ -105,7 +105,7 @@ def page(path,title,desc,body,cur='',ld=None,cta=("Broke down? Text us.","Tell u
         intro=f'<div class="lock" hidden aria-hidden="true"><button class="sk" type="button">Skip</button><div class="lt">8:00</div><div class="ld"></div><div class="ln"><img src="img/emblem.svg" alt=""><b>MATT’S MOBILE MECHANICS <small>now</small></b><span>We come to you. Call or text {PHONE}.</span></div><div class="sw"></div></div>'
     h=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#101318">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/favicon-180.png">
 {FONTS}<link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{J({"@context":"https://schema.org","@graph":graph})}</script></head>
@@ -124,8 +124,10 @@ def rv_card(k):
     return f'<figure class="rv"><div class="who"><span class="av" aria-hidden="true">{E(n[0].upper())}</span><span>{E(n)}<small>Google review · {E(a)}</small></span></div><blockquote class="rq">{E(rtext(k))}</blockquote></figure>'
 def rv_scroller(keys,dark=False):
     return f'<div class="rv-scroller" role="region" aria-roledescription="carousel" aria-label="Customer reviews"><div class="rv-track">{"".join(rv_card(k) for k in keys)}</div><div class="rv-ctl wrap"><button type="button" data-rv="-1" aria-label="Previous reviews">{IC["left"]}</button><button type="button" data-rv="1" aria-label="Next reviews">{IC["right"]}</button></div></div>'
-def sky_layers():
-    return '<div class="sky-stars" aria-hidden="true"></div><div class="sky-orb" aria-hidden="true"></div><div class="coast" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#101318" opacity=".18" d="M0 190 C160 150 260 205 420 175 S700 130 860 170 1180 140 1440 160 V300 H0Z"/><path fill="#101318" d="M0 250 C120 236 220 256 380 244 S640 222 820 240 1120 226 1440 238 V300 H0Z"/></svg></div>'
+def sky_layers(v='car',eager=False):
+    f,w,h={'car':('bg-car',2400,1372),'hood':('bg-hood',1920,1080)}[v]
+    ld='loading="eager" fetchpriority="high"' if eager else 'loading="eager"'
+    return f'<div class="hbg hbg-{v}" aria-hidden="true"><img src="img/{f}-1200.webp" srcset="img/{f}-800.webp 800w, img/{f}-1200.webp 1200w, img/{f}.webp {w}w" sizes="100vw" width="{w}" height="{h}" alt="" {ld} decoding="async"></div><div class="hshade" aria-hidden="true"></div>'
 def phone(keys,small=False,label='Job photos'):
     sl=''
     for i,k in enumerate(keys):
@@ -145,16 +147,16 @@ def dial():
     ticks=''
     for h in range(24):
         a=h*15; r1=182 if h%6 else 176; xa,ya=pt(a,r1); xb,yb=pt(a,192)
-        ticks+=f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{xb:.1f}" y2="{yb:.1f}" stroke="#5E6570" stroke-width="{3 if h%6==0 else 1.5}" stroke-linecap="round"/>'
+        ticks+=f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{xb:.1f}" y2="{yb:.1f}" stroke="#6E6E75" stroke-width="{3 if h%6==0 else 1.5}" stroke-linecap="round"/>'
     lab=''
     for h,t in [(0,'12 AM'),(6,'6 AM'),(12,'12 PM'),(18,'6 PM'),(8,'8 AM')]:
         xa,ya=pt(h*15,146 if h!=8 else 140)
-        lab+=f'<text x="{xa:.1f}" y="{ya+4:.1f}" text-anchor="middle" fill="{"#F94F19" if h==8 else "#9AA1AB"}" font-family="JetBrains Mono, monospace" font-size="{13 if h!=8 else 14}" font-weight="700">{t}</text>'
+        lab+=f'<text x="{xa:.1f}" y="{ya+4:.1f}" text-anchor="middle" fill="{"#FF5A5A" if h==8 else "#9AA1AB"}" font-family="JetBrains Mono, monospace" font-size="{13 if h!=8 else 14}" font-weight="700">{t}</text>'
     return f'''<div class="dial"><svg viewBox="0 0 400 400" role="img" aria-label="24-hour dial: open from 8 AM to 12 AM midnight, every day">
-<circle cx="200" cy="200" r="170" fill="none" stroke="#232A33" stroke-width="22"/>
+<circle cx="200" cy="200" r="170" fill="none" stroke="#26262A" stroke-width="22"/>
 <path d="M{x1:.1f} {y1:.1f} A170 170 0 1 1 {x2:.1f} {y2:.1f}" fill="none" stroke="url(#dg)" stroke-width="22" stroke-linecap="round"/>
-<defs><linearGradient id="dg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB08A"/><stop offset="1" stop-color="#F94F19"/></linearGradient></defs>
-{ticks}{lab}<g class="needle"><line x1="200" y1="200" x2="200" y2="52" stroke="#19B3A6" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="52" r="8" fill="#19B3A6"/></g><circle cx="200" cy="200" r="12" fill="#F7F5F1"/></svg>
+<defs><linearGradient id="dg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF8A8A"/><stop offset="1" stop-color="#E12929"/></linearGradient></defs>
+{ticks}{lab}<g class="needle"><line x1="200" y1="200" x2="200" y2="52" stroke="#FF4D4D" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="52" r="8" fill="#FF4D4D"/></g><circle cx="200" cy="200" r="12" fill="#F7F5F1"/></svg>
 <div class="ctr"><b data-openword>Open</b><small data-clock-ap>8:00 AM</small><small data-left>Crystal River time</small></div></div>'''
 def screentime():
     days=['M','T','W','T','F','S','S']
@@ -210,7 +212,7 @@ def sec_h(kick,title,lead='',center=False,hid=None):
     return f'<div{st}><p class="kick">{E(kick)}</p><h2{" id=%s"%hid if hid else ""}>{title}</h2>{f"<p class=lead{st}>{E(lead)}</p>" if lead else ""}</div>'
 MQ=''.join(f'<span>{m}</span>' for m in MAKES+['Gas','Diesel','Hybrid','Small engines','Marine engines'])
 def home():
-    b=f'''<section class="hero" aria-labelledby="h1">{sky_layers()}<div class="wrap">
+    b=f'''<section class="hero" aria-labelledby="h1">{sky_layers("car",True)}<div class="wrap">
 <div><p class="kick">Crystal River · Citrus County · Call or text</p>
 <h1 id="h1"><span class="sr">Matt’s Mobile Mechanics: mobile auto repair and diagnostics that come to you in Crystal River and Citrus County, Florida.</span><span class="l" aria-hidden="true"><span>Broke down?</span></span><span class="l" aria-hidden="true"><span>Text Matt’s.</span></span></h1>
 <p class="lead">Expert mobile diagnostics and repairs delivered to your driveway, workplace or roadside. No tow, no waiting room. Open 8 AM to midnight, seven days a week.</p>
@@ -235,13 +237,13 @@ def home():
     ld=[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":md(a,True)}} for q,a in HOME_FAQ]},
         *[{"@type":"Review","itemReviewed":{"@id":BASE+"#business"},"author":{"@type":"Person","name":R[k][0]},"reviewBody":rtext(k),"publisher":{"@type":"Organization","name":"Google"}} for k in HOME_REVIEWS]]
     page('index.html',"Mobile Mechanic Crystal River, FL | Matt's Mobile Mechanics","Mobile mechanic in Crystal River, FL. Auto repair and diagnostics at your home, work or roadside in Citrus County. Open 8 AM–12 AM. Call (352) 268-6477.",b,'index.html',ld,home=True)
-def phero(kick,h1,lead,keys,cr,sr=None,label='Job photos',qh='contact.html#text'):
-    return f'''<section class="phero" aria-labelledby="h1">{sky_layers()}<div class="wrap"><div>{crumbs_html(cr)}<p class="kick">{E(kick)}</p><h1 id="h1">{h1}</h1><p class="lead">{E(lead)}</p><div class="ctas">{btn_call('or bub')}{btn_text('lt','Text us')}</div><p class="qlinks"><a href="{qh}">Request a quote</a><a href="{qh}">Book a repair</a><a href="contact.html">Contact us</a></p><p style="margin-top:14px"><span class="status" data-status>Open 8 AM–12 AM</span></p></div>
+def phero(kick,h1,lead,keys,cr,sr=None,label='Job photos',qh='contact.html#text',bg='car'):
+    return f'''<section class="phero" aria-labelledby="h1">{sky_layers(bg)}<div class="wrap"><div>{crumbs_html(cr)}<p class="kick">{E(kick)}</p><h1 id="h1">{h1}</h1><p class="lead">{E(lead)}</p><div class="ctas">{btn_call('or bub')}{btn_text('lt','Text us')}</div><p class="qlinks"><a href="{qh}">Request a quote</a><a href="{qh}">Book a repair</a><a href="contact.html">Contact us</a></p><p style="margin-top:14px"><span class="status" data-status>Open 8 AM–12 AM</span></p></div>
 <div class="phone-col">{phone(keys,True,label)}</div></div></section>'''
 def services_hub():
     cards=''.join(f'<a class="svc-card" href="services/{s["slug"]}.html" data-r><span class="im">{img(s["photo"],sizes="(max-width:700px) 90vw, 30vw")}<span class="ico" style="{icostyle(i)}">{IC[s["icon"]]}</span></span><span class="bd"><h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><span class="go">See what’s included →</span></span></a>' for i,s in enumerate(S))
     cr=[('Home','index.html'),('Services','services.html')]
-    b=phero('Services','Mobile auto repair services in Crystal River: eight services, zero tow trucks.','Matt’s Mobile Mechanics brings auto repair and routine maintenance directly to your driveway, saving you time and stress. Reliable, honest service you can count on for every mile.',['corvette','gmc','jaguar'],cr)
+    b=phero('Services','Mobile auto repair services in Crystal River: eight services, zero tow trucks.','Matt’s Mobile Mechanics brings auto repair and routine maintenance directly to your driveway, saving you time and stress. Reliable, honest service you can count on for every mile.',['corvette','gmc','jaguar'],cr,bg='hood')
     b+=f'<section class="sec" aria-labelledby="sv-h"><div class="wrap"><p class="answer">Matt’s Mobile Mechanics offers eight mobile services in Crystal River and Citrus County: diagnostics, preventative maintenance, brake repair, suspension and steering, electrical and battery, engine repair, cooling and A/C, and emergency roadside help. Every one is done at your home, workplace or roadside, so you never need a tow.</p>{sec_h("All services","Which mobile mechanic service does your vehicle need?",hid="sv-h")}<div class="svc-cards">{cards}</div></div></section>'
     b+=f'<section class="sec dark" style="padding-top:60px;padding-bottom:60px"><div class="wrap two"><div>{sec_h("All makes and models","Which vehicles do we work on? Jaguar to Audi to Fords and Hyundai.","We work on all automotive gas, diesel and hybrid vehicles, plus marine engines and small engines. Not sure which service you need? Call or text and we’ll help you sort it out, or use the quote form on the contact page.")}</div><div class="towns" style="align-self:center">{"".join(f"<span>{m}</span>" for m in MAKES)}</div></div></section>'
     ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"services/{s['slug']}.html","name":s['name']} for i,s in enumerate(S)]}]
@@ -250,7 +252,7 @@ def svc_page(i,s):
     cr=[('Home','index.html'),('Services','services.html'),(s['name'],f"services/{s['slug']}.html")]
     keys=[s['photo']]+([s['alt_photo']] if s.get('alt_photo') else [])
     qn=QNAME[s['slug']]
-    b=phero(f"Service {i+1:02d} of 08 · {s['app']}",E(s['name'])+' in Crystal River, FL',s['short'],keys,cr,label=s['name'],qh='#text')
+    b=phero(f"Service {i+1:02d} of 08 · {s['app']}",E(s['name'])+' in Crystal River, FL',s['short'],keys,cr,label=s['name'],qh='#text',bg='hood')
     inc=''.join(f'<li>{IC["check"]}<span>{E(x)}</span></li>' for x in s['includes'])
     sit=''.join(f'<span>{E(x)}</span>' for x in s['situations'])
     faqs=list(s['faqs'])
@@ -259,9 +261,9 @@ def svc_page(i,s):
     if s['slug']!='roadside': faqs.append((f"What hours can I book {qn}?","We’re open 8 AM to 12 AM (midnight), seven days a week, weekends included. Call or text any time in those hours."))
     s['_faqs']=faqs
     faq=''.join(f'<div class="qa"><h3>{E(q)}</h3><p>{md(E(a))}</p></div>' for q,a in faqs)
-    rel=''.join(f'<a class="app" href="services/{r}.html" data-name="{E(SBY[r]["name"])}" data-short="{E(SBY[r]["short"])}" style="color:var(--ink)"><span class="ico" style="{icostyle([x["slug"] for x in S].index(r))}">{IC[SBY[r]["icon"]]}</span>{E(SBY[r]["name"])}</a>' for r in s['related'])
+    rel=''.join(f'<a class="app" href="services/{r}.html" data-name="{E(SBY[r]["name"])}" data-short="{E(SBY[r]["short"])}" style="color:var(--tx)"><span class="ico" style="{icostyle([x["slug"] for x in S].index(r))}">{IC[SBY[r]["icon"]]}</span>{E(SBY[r]["name"])}</a>' for r in s['related'])
     ans=f"Yes. Matt’s Mobile Mechanics handles {qn} at your home, driveway, workplace or roadside in Crystal River and across Citrus County. {s['short']} We’re open 8 AM to midnight, seven days a week. Call or text {PHONE} with your year, make and model and where it’s parked."
-    b+=f'''<section class="sec" aria-labelledby="ov-h"><div class="wrap two"><div><p class="kick">What we do</p><h2 id="ov-h">Can a mobile mechanic do {qn} at home in Crystal River?</h2><p class="answer">{E(ans)}</p><p class="lead" style="color:var(--ink)">{E(s['intro'])}</p>
+    b+=f'''<section class="sec" aria-labelledby="ov-h"><div class="wrap two"><div><p class="kick">What we do</p><h2 id="ov-h">Can a mobile mechanic do {qn} at home in Crystal River?</h2><p class="answer">{E(ans)}</p><p class="lead" style="color:var(--tx)">{E(s['intro'])}</p>
 <h3 style="margin-top:40px">Sound familiar?</h3><div class="sit">{sit}</div>
 <p style="margin-top:30px">Also see <a href="services.html" style="font-weight:700">all eight services</a>, <a href="reviews.html" style="font-weight:700">customer reviews</a> and <a href="about.html" style="font-weight:700">about Matt’s</a>.</p></div>
 <aside class="sticky"><div class="card"><p class="kick">What’s included</p><ul class="checks">{inc}</ul><div class="ctas" style="margin-top:20px"><a class="btn or bub" href="#text">{IC["text"]}<span>Request a quote</span></a></div></div></aside></div></section>
@@ -282,7 +284,7 @@ def reviews_page():
     tot=sum(c for _,c in BREAKDOWN)
     rb=''.join(f'<div><span>{s}★</span><i><b style="--w:{c/tot*100:.1f}%"></b></i><span>{c}</span></div>' for s,c in BREAKDOWN)
     b=phero('Message history',f'{RATING} stars. {COUNT} reviews.','Neighbors across Citrus County on response time, honest pricing and repairs done right where the car sat.',['blazer','tech'],cr)
-    b+=f'''<section class="sec" aria-labelledby="rb-h"><div class="wrap two"><div>{sec_h('Google rating','The numbers.',hid='rb-h')}<div class="widget" style="margin:0 0 24px;background:#fff"><span class="big">{RATING}</span><span class="stars" style="--pct:{float(RATING)/5*100:.0f}%" role="img" aria-label="Rated {RATING} out of 5"><i></i></span><small>{COUNT} Google reviews</small></div><div class="rb">{rb}</div>
+    b+=f'''<section class="sec" aria-labelledby="rb-h"><div class="wrap two"><div>{sec_h('Google rating','The numbers.',hid='rb-h')}<div class="widget" style="margin:0 0 24px"><span class="big">{RATING}</span><span class="stars" style="--pct:{float(RATING)/5*100:.0f}%" role="img" aria-label="Rated {RATING} out of 5"><i></i></span><small>{COUNT} Google reviews</small></div><div class="rb">{rb}</div>
 <p style="margin-top:24px"><a class="btn lt" href="{GMAPS}" rel="noopener"><span>See us on Google Maps</span></a></p></div>
 <div class="card"><p class="kick">What reviews mention most</p><div class="towns">{''.join(f'<span>{t} · {n}</span>' for t,n in [('Diagnostics',28),('Mobile mechanic',16),('Punctuality',12),('Affordability',9),('Brake replacement',3),('Alternator replacement',3),('Battery replacement',3),('Jeep repair',3)])}</div></div></div></section>
 <section class="sec" style="padding-top:0" aria-labelledby="all-h"><div class="wrap">{sec_h('Messages from customers','In their words.',hid='all-h')}<div class="rv-grid">{''.join(rv_card(k) for k in keys)}</div></div></section>'''
@@ -312,8 +314,8 @@ def radar():
         else:
             anchor='start' if x<420 else 'end'; dx=14 if anchor=='start' else -14
             pins+=f'<g class="pin"><circle class="p" cx="{x:.0f}" cy="{y:.0f}" r="8"/><text x="{x+dx:.0f}" y="{y+5:.0f}" text-anchor="{anchor}">{t}</text></g>'
-    rings=''.join(f'<circle cx="170" cy="300" r="{r}" fill="none" stroke="#2A3646" stroke-dasharray="3 6"/>' for r in (110,220,330,440))
-    return f'<div><div class="radar"><div class="sweep" aria-hidden="true"></div><svg viewBox="0 0 600 600" role="img" aria-label="Stylized map of the Citrus County towns we serve">{rings}<path d="M40 150 C70 260 60 380 110 560" stroke="#1E5E73" stroke-width="10" fill="none" opacity=".5"/>{pins}</svg></div><p class="radar-note">Stylized map · approximate positions · not to scale</p></div>'
+    rings=''.join(f'<circle cx="170" cy="300" r="{r}" fill="none" stroke="#2E2E33" stroke-dasharray="3 6"/>' for r in (110,220,330,440))
+    return f'<div><div class="radar"><div class="sweep" aria-hidden="true"></div><svg viewBox="0 0 600 600" role="img" aria-label="Stylized map of the Citrus County towns we serve">{rings}<path d="M40 150 C70 260 60 380 110 560" stroke="#6B1F1F" stroke-width="10" fill="none" opacity=".5"/>{pins}</svg></div><p class="radar-note">Stylized map · approximate positions · not to scale</p></div>'
 def area_page():
     cr=[('Home','index.html'),('Service area','service-area.html')]
     tw=''.join(f'<span>{t}, FL</span>' for t,_,_ in TOWNS)
@@ -387,7 +389,7 @@ def assets():
     shutil.copy(SRC+'/styles.css',OUT+'/styles.css'); shutil.copy(SRC+'/script.js',OUT+'/script.js')
     # OG image
     from PIL import Image
-    og=Image.new('RGB',(1200,630),'#101318'); ph=Image.open(SRC+'/img/porsche.webp').convert('RGB')
+    og=Image.new('RGB',(1200,630),'#0B0B0C'); ph=Image.open(SRC+'/img/porsche.webp').convert('RGB')
     ph=ph.resize((630,840)); og.paste(ph.crop((0,105,630,735)),(570,0))
     import cairosvg, io
     lg=Image.open(io.BytesIO(cairosvg.svg2png(url='logo/logo-stacked-dark.svg',output_width=420))).convert('RGBA'); og.paste(lg,(70,(630-lg.height)//2),lg)

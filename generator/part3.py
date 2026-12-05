@@ -3,7 +3,7 @@ def sec_h(kick,title,lead='',center=False,hid=None):
     return f'<div{st}><p class="kick">{E(kick)}</p><h2{" id=%s"%hid if hid else ""}>{title}</h2>{f"<p class=lead{st}>{E(lead)}</p>" if lead else ""}</div>'
 MQ=''.join(f'<span>{m}</span>' for m in MAKES+['Gas','Diesel','Hybrid','Small engines','Marine engines'])
 def home():
-    b=f'''<section class="hero" aria-labelledby="h1">{sky_layers()}<div class="wrap">
+    b=f'''<section class="hero" aria-labelledby="h1">{sky_layers("car",True)}<div class="wrap">
 <div><p class="kick">Crystal River · Citrus County · Call or text</p>
 <h1 id="h1"><span class="sr">Matt’s Mobile Mechanics: mobile auto repair and diagnostics that come to you in Crystal River and Citrus County, Florida.</span><span class="l" aria-hidden="true"><span>Broke down?</span></span><span class="l" aria-hidden="true"><span>Text Matt’s.</span></span></h1>
 <p class="lead">Expert mobile diagnostics and repairs delivered to your driveway, workplace or roadside. No tow, no waiting room. Open 8 AM to midnight, seven days a week.</p>
@@ -28,13 +28,13 @@ def home():
     ld=[{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":md(a,True)}} for q,a in HOME_FAQ]},
         *[{"@type":"Review","itemReviewed":{"@id":BASE+"#business"},"author":{"@type":"Person","name":R[k][0]},"reviewBody":rtext(k),"publisher":{"@type":"Organization","name":"Google"}} for k in HOME_REVIEWS]]
     page('index.html',"Mobile Mechanic Crystal River, FL | Matt's Mobile Mechanics","Mobile mechanic in Crystal River, FL. Auto repair and diagnostics at your home, work or roadside in Citrus County. Open 8 AM–12 AM. Call (352) 268-6477.",b,'index.html',ld,home=True)
-def phero(kick,h1,lead,keys,cr,sr=None,label='Job photos',qh='contact.html#text'):
-    return f'''<section class="phero" aria-labelledby="h1">{sky_layers()}<div class="wrap"><div>{crumbs_html(cr)}<p class="kick">{E(kick)}</p><h1 id="h1">{h1}</h1><p class="lead">{E(lead)}</p><div class="ctas">{btn_call('or bub')}{btn_text('lt','Text us')}</div><p class="qlinks"><a href="{qh}">Request a quote</a><a href="{qh}">Book a repair</a><a href="contact.html">Contact us</a></p><p style="margin-top:14px"><span class="status" data-status>Open 8 AM–12 AM</span></p></div>
+def phero(kick,h1,lead,keys,cr,sr=None,label='Job photos',qh='contact.html#text',bg='car'):
+    return f'''<section class="phero" aria-labelledby="h1">{sky_layers(bg)}<div class="wrap"><div>{crumbs_html(cr)}<p class="kick">{E(kick)}</p><h1 id="h1">{h1}</h1><p class="lead">{E(lead)}</p><div class="ctas">{btn_call('or bub')}{btn_text('lt','Text us')}</div><p class="qlinks"><a href="{qh}">Request a quote</a><a href="{qh}">Book a repair</a><a href="contact.html">Contact us</a></p><p style="margin-top:14px"><span class="status" data-status>Open 8 AM–12 AM</span></p></div>
 <div class="phone-col">{phone(keys,True,label)}</div></div></section>'''
 def services_hub():
     cards=''.join(f'<a class="svc-card" href="services/{s["slug"]}.html" data-r><span class="im">{img(s["photo"],sizes="(max-width:700px) 90vw, 30vw")}<span class="ico" style="{icostyle(i)}">{IC[s["icon"]]}</span></span><span class="bd"><h3>{E(s["name"])}</h3><p>{E(s["short"])}</p><span class="go">See what’s included →</span></span></a>' for i,s in enumerate(S))
     cr=[('Home','index.html'),('Services','services.html')]
-    b=phero('Services','Mobile auto repair services in Crystal River: eight services, zero tow trucks.','Matt’s Mobile Mechanics brings auto repair and routine maintenance directly to your driveway, saving you time and stress. Reliable, honest service you can count on for every mile.',['corvette','gmc','jaguar'],cr)
+    b=phero('Services','Mobile auto repair services in Crystal River: eight services, zero tow trucks.','Matt’s Mobile Mechanics brings auto repair and routine maintenance directly to your driveway, saving you time and stress. Reliable, honest service you can count on for every mile.',['corvette','gmc','jaguar'],cr,bg='hood')
     b+=f'<section class="sec" aria-labelledby="sv-h"><div class="wrap"><p class="answer">Matt’s Mobile Mechanics offers eight mobile services in Crystal River and Citrus County: diagnostics, preventative maintenance, brake repair, suspension and steering, electrical and battery, engine repair, cooling and A/C, and emergency roadside help. Every one is done at your home, workplace or roadside, so you never need a tow.</p>{sec_h("All services","Which mobile mechanic service does your vehicle need?",hid="sv-h")}<div class="svc-cards">{cards}</div></div></section>'
     b+=f'<section class="sec dark" style="padding-top:60px;padding-bottom:60px"><div class="wrap two"><div>{sec_h("All makes and models","Which vehicles do we work on? Jaguar to Audi to Fords and Hyundai.","We work on all automotive gas, diesel and hybrid vehicles, plus marine engines and small engines. Not sure which service you need? Call or text and we’ll help you sort it out, or use the quote form on the contact page.")}</div><div class="towns" style="align-self:center">{"".join(f"<span>{m}</span>" for m in MAKES)}</div></div></section>'
     ld=[{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"services/{s['slug']}.html","name":s['name']} for i,s in enumerate(S)]}]
@@ -43,7 +43,7 @@ def svc_page(i,s):
     cr=[('Home','index.html'),('Services','services.html'),(s['name'],f"services/{s['slug']}.html")]
     keys=[s['photo']]+([s['alt_photo']] if s.get('alt_photo') else [])
     qn=QNAME[s['slug']]
-    b=phero(f"Service {i+1:02d} of 08 · {s['app']}",E(s['name'])+' in Crystal River, FL',s['short'],keys,cr,label=s['name'],qh='#text')
+    b=phero(f"Service {i+1:02d} of 08 · {s['app']}",E(s['name'])+' in Crystal River, FL',s['short'],keys,cr,label=s['name'],qh='#text',bg='hood')
     inc=''.join(f'<li>{IC["check"]}<span>{E(x)}</span></li>' for x in s['includes'])
     sit=''.join(f'<span>{E(x)}</span>' for x in s['situations'])
     faqs=list(s['faqs'])
@@ -52,9 +52,9 @@ def svc_page(i,s):
     if s['slug']!='roadside': faqs.append((f"What hours can I book {qn}?","We’re open 8 AM to 12 AM (midnight), seven days a week, weekends included. Call or text any time in those hours."))
     s['_faqs']=faqs
     faq=''.join(f'<div class="qa"><h3>{E(q)}</h3><p>{md(E(a))}</p></div>' for q,a in faqs)
-    rel=''.join(f'<a class="app" href="services/{r}.html" data-name="{E(SBY[r]["name"])}" data-short="{E(SBY[r]["short"])}" style="color:var(--ink)"><span class="ico" style="{icostyle([x["slug"] for x in S].index(r))}">{IC[SBY[r]["icon"]]}</span>{E(SBY[r]["name"])}</a>' for r in s['related'])
+    rel=''.join(f'<a class="app" href="services/{r}.html" data-name="{E(SBY[r]["name"])}" data-short="{E(SBY[r]["short"])}" style="color:var(--tx)"><span class="ico" style="{icostyle([x["slug"] for x in S].index(r))}">{IC[SBY[r]["icon"]]}</span>{E(SBY[r]["name"])}</a>' for r in s['related'])
     ans=f"Yes. Matt’s Mobile Mechanics handles {qn} at your home, driveway, workplace or roadside in Crystal River and across Citrus County. {s['short']} We’re open 8 AM to midnight, seven days a week. Call or text {PHONE} with your year, make and model and where it’s parked."
-    b+=f'''<section class="sec" aria-labelledby="ov-h"><div class="wrap two"><div><p class="kick">What we do</p><h2 id="ov-h">Can a mobile mechanic do {qn} at home in Crystal River?</h2><p class="answer">{E(ans)}</p><p class="lead" style="color:var(--ink)">{E(s['intro'])}</p>
+    b+=f'''<section class="sec" aria-labelledby="ov-h"><div class="wrap two"><div><p class="kick">What we do</p><h2 id="ov-h">Can a mobile mechanic do {qn} at home in Crystal River?</h2><p class="answer">{E(ans)}</p><p class="lead" style="color:var(--tx)">{E(s['intro'])}</p>
 <h3 style="margin-top:40px">Sound familiar?</h3><div class="sit">{sit}</div>
 <p style="margin-top:30px">Also see <a href="services.html" style="font-weight:700">all eight services</a>, <a href="reviews.html" style="font-weight:700">customer reviews</a> and <a href="about.html" style="font-weight:700">about Matt’s</a>.</p></div>
 <aside class="sticky"><div class="card"><p class="kick">What’s included</p><ul class="checks">{inc}</ul><div class="ctas" style="margin-top:20px"><a class="btn or bub" href="#text">{IC["text"]}<span>Request a quote</span></a></div></div></aside></div></section>
@@ -75,7 +75,7 @@ def reviews_page():
     tot=sum(c for _,c in BREAKDOWN)
     rb=''.join(f'<div><span>{s}★</span><i><b style="--w:{c/tot*100:.1f}%"></b></i><span>{c}</span></div>' for s,c in BREAKDOWN)
     b=phero('Message history',f'{RATING} stars. {COUNT} reviews.','Neighbors across Citrus County on response time, honest pricing and repairs done right where the car sat.',['blazer','tech'],cr)
-    b+=f'''<section class="sec" aria-labelledby="rb-h"><div class="wrap two"><div>{sec_h('Google rating','The numbers.',hid='rb-h')}<div class="widget" style="margin:0 0 24px;background:#fff"><span class="big">{RATING}</span><span class="stars" style="--pct:{float(RATING)/5*100:.0f}%" role="img" aria-label="Rated {RATING} out of 5"><i></i></span><small>{COUNT} Google reviews</small></div><div class="rb">{rb}</div>
+    b+=f'''<section class="sec" aria-labelledby="rb-h"><div class="wrap two"><div>{sec_h('Google rating','The numbers.',hid='rb-h')}<div class="widget" style="margin:0 0 24px"><span class="big">{RATING}</span><span class="stars" style="--pct:{float(RATING)/5*100:.0f}%" role="img" aria-label="Rated {RATING} out of 5"><i></i></span><small>{COUNT} Google reviews</small></div><div class="rb">{rb}</div>
 <p style="margin-top:24px"><a class="btn lt" href="{GMAPS}" rel="noopener"><span>See us on Google Maps</span></a></p></div>
 <div class="card"><p class="kick">What reviews mention most</p><div class="towns">{''.join(f'<span>{t} · {n}</span>' for t,n in [('Diagnostics',28),('Mobile mechanic',16),('Punctuality',12),('Affordability',9),('Brake replacement',3),('Alternator replacement',3),('Battery replacement',3),('Jeep repair',3)])}</div></div></div></section>
 <section class="sec" style="padding-top:0" aria-labelledby="all-h"><div class="wrap">{sec_h('Messages from customers','In their words.',hid='all-h')}<div class="rv-grid">{''.join(rv_card(k) for k in keys)}</div></div></section>'''
@@ -105,8 +105,8 @@ def radar():
         else:
             anchor='start' if x<420 else 'end'; dx=14 if anchor=='start' else -14
             pins+=f'<g class="pin"><circle class="p" cx="{x:.0f}" cy="{y:.0f}" r="8"/><text x="{x+dx:.0f}" y="{y+5:.0f}" text-anchor="{anchor}">{t}</text></g>'
-    rings=''.join(f'<circle cx="170" cy="300" r="{r}" fill="none" stroke="#2A3646" stroke-dasharray="3 6"/>' for r in (110,220,330,440))
-    return f'<div><div class="radar"><div class="sweep" aria-hidden="true"></div><svg viewBox="0 0 600 600" role="img" aria-label="Stylized map of the Citrus County towns we serve">{rings}<path d="M40 150 C70 260 60 380 110 560" stroke="#1E5E73" stroke-width="10" fill="none" opacity=".5"/>{pins}</svg></div><p class="radar-note">Stylized map · approximate positions · not to scale</p></div>'
+    rings=''.join(f'<circle cx="170" cy="300" r="{r}" fill="none" stroke="#2E2E33" stroke-dasharray="3 6"/>' for r in (110,220,330,440))
+    return f'<div><div class="radar"><div class="sweep" aria-hidden="true"></div><svg viewBox="0 0 600 600" role="img" aria-label="Stylized map of the Citrus County towns we serve">{rings}<path d="M40 150 C70 260 60 380 110 560" stroke="#6B1F1F" stroke-width="10" fill="none" opacity=".5"/>{pins}</svg></div><p class="radar-note">Stylized map · approximate positions · not to scale</p></div>'
 def area_page():
     cr=[('Home','index.html'),('Service area','service-area.html')]
     tw=''.join(f'<span>{t}, FL</span>' for t,_,_ in TOWNS)

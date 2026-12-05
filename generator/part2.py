@@ -5,16 +5,16 @@ def dial():
     ticks=''
     for h in range(24):
         a=h*15; r1=182 if h%6 else 176; xa,ya=pt(a,r1); xb,yb=pt(a,192)
-        ticks+=f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{xb:.1f}" y2="{yb:.1f}" stroke="#5E6570" stroke-width="{3 if h%6==0 else 1.5}" stroke-linecap="round"/>'
+        ticks+=f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{xb:.1f}" y2="{yb:.1f}" stroke="#6E6E75" stroke-width="{3 if h%6==0 else 1.5}" stroke-linecap="round"/>'
     lab=''
     for h,t in [(0,'12 AM'),(6,'6 AM'),(12,'12 PM'),(18,'6 PM'),(8,'8 AM')]:
         xa,ya=pt(h*15,146 if h!=8 else 140)
-        lab+=f'<text x="{xa:.1f}" y="{ya+4:.1f}" text-anchor="middle" fill="{"#F94F19" if h==8 else "#9AA1AB"}" font-family="JetBrains Mono, monospace" font-size="{13 if h!=8 else 14}" font-weight="700">{t}</text>'
+        lab+=f'<text x="{xa:.1f}" y="{ya+4:.1f}" text-anchor="middle" fill="{"#FF5A5A" if h==8 else "#9AA1AB"}" font-family="JetBrains Mono, monospace" font-size="{13 if h!=8 else 14}" font-weight="700">{t}</text>'
     return f'''<div class="dial"><svg viewBox="0 0 400 400" role="img" aria-label="24-hour dial: open from 8 AM to 12 AM midnight, every day">
-<circle cx="200" cy="200" r="170" fill="none" stroke="#232A33" stroke-width="22"/>
+<circle cx="200" cy="200" r="170" fill="none" stroke="#26262A" stroke-width="22"/>
 <path d="M{x1:.1f} {y1:.1f} A170 170 0 1 1 {x2:.1f} {y2:.1f}" fill="none" stroke="url(#dg)" stroke-width="22" stroke-linecap="round"/>
-<defs><linearGradient id="dg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB08A"/><stop offset="1" stop-color="#F94F19"/></linearGradient></defs>
-{ticks}{lab}<g class="needle"><line x1="200" y1="200" x2="200" y2="52" stroke="#19B3A6" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="52" r="8" fill="#19B3A6"/></g><circle cx="200" cy="200" r="12" fill="#F7F5F1"/></svg>
+<defs><linearGradient id="dg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FF8A8A"/><stop offset="1" stop-color="#E12929"/></linearGradient></defs>
+{ticks}{lab}<g class="needle"><line x1="200" y1="200" x2="200" y2="52" stroke="#FF4D4D" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="52" r="8" fill="#FF4D4D"/></g><circle cx="200" cy="200" r="12" fill="#F7F5F1"/></svg>
 <div class="ctr"><b data-openword>Open</b><small data-clock-ap>8:00 AM</small><small data-left>Crystal River time</small></div></div>'''
 def screentime():
     days=['M','T','W','T','F','S','S']

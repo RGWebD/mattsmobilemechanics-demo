@@ -50,12 +50,12 @@ def header(cur):
         else: links+=f'<a href="{h}"{ac}>{l}</a>'
     msub=''.join(f'<a href="services/{s["slug"]}.html">{E(s["name"])}</a>' for s in S)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="{E(NAME)} home"><img src="img/emblem-light.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a>
+<header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="{E(NAME)} home"><img src="img/emblem.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
 <div class="hd-r"><span class="status" data-status>Open 8 AM–12 AM</span><span class="batt" aria-hidden="true"><i><b></b></i><span data-batt>0%</span></span>{btn_text('lt t','Text')}{btn_call('or','Call')}<button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu">{IC["menu"]}</button></div></div></header>
 <nav class="mnav" id="mnav" aria-label="Mobile"><a href="index.html">Home</a><button class="acc" type="button" aria-expanded="false">Services ▾</button><div class="sub" hidden><a href="services.html">All services</a>{msub}</div><a href="reviews.html">Reviews</a><a href="photos.html">Photos</a><a href="service-area.html">Service Area</a><a href="about.html">About</a><a href="contact.html">Contact</a><div class="ctas">{btn_call()}{btn_text()}</div><p class="status" data-status style="margin-top:14px">Open 8 AM–12 AM</p></nav>'''
 def icostyle(i):
-    pal=[('#FF7A45','#E03C0A'),('#F7F5F1','#C9C3B8'),('#2A303A','#101318'),('#2EC4B6','#14877D'),('#3BDB86','#1E9E5A'),('#8A9099','#4A5059'),('#5AB8F0','#1C6FB0'),('#FF5A5F','#C81E2B')]
+    pal=[('#FF4D4D','#B81818'),('#F2F2F2','#B4B4B9'),('#3A3A3F','#141416'),('#C81E2B','#6E0F15'),('#8A8A90','#45454B'),('#E12929','#7A1010'),('#5A5A61','#1F1F22'),('#FF6B5A','#B7231A')]
     a,b=pal[i%8]; col='color:#101318;' if i==1 else ''
     return f'--a1:{a};--a2:{b};{col}'
 def footer():
@@ -105,7 +105,7 @@ def page(path,title,desc,body,cur='',ld=None,cta=("Broke down? Text us.","Tell u
         intro=f'<div class="lock" hidden aria-hidden="true"><button class="sk" type="button">Skip</button><div class="lt">8:00</div><div class="ld"></div><div class="ln"><img src="img/emblem.svg" alt=""><b>MATT’S MOBILE MECHANICS <small>now</small></b><span>We come to you. Call or text {PHONE}.</span></div><div class="sw"></div></div>'
     h=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{canon}">
-<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#101318">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="icon" href="img/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/favicon-180.png">
 {FONTS}<link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{J({"@context":"https://schema.org","@graph":graph})}</script></head>
@@ -124,8 +124,10 @@ def rv_card(k):
     return f'<figure class="rv"><div class="who"><span class="av" aria-hidden="true">{E(n[0].upper())}</span><span>{E(n)}<small>Google review · {E(a)}</small></span></div><blockquote class="rq">{E(rtext(k))}</blockquote></figure>'
 def rv_scroller(keys,dark=False):
     return f'<div class="rv-scroller" role="region" aria-roledescription="carousel" aria-label="Customer reviews"><div class="rv-track">{"".join(rv_card(k) for k in keys)}</div><div class="rv-ctl wrap"><button type="button" data-rv="-1" aria-label="Previous reviews">{IC["left"]}</button><button type="button" data-rv="1" aria-label="Next reviews">{IC["right"]}</button></div></div>'
-def sky_layers():
-    return '<div class="sky-stars" aria-hidden="true"></div><div class="sky-orb" aria-hidden="true"></div><div class="coast" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#101318" opacity=".18" d="M0 190 C160 150 260 205 420 175 S700 130 860 170 1180 140 1440 160 V300 H0Z"/><path fill="#101318" d="M0 250 C120 236 220 256 380 244 S640 222 820 240 1120 226 1440 238 V300 H0Z"/></svg></div>'
+def sky_layers(v='car',eager=False):
+    f,w,h={'car':('bg-car',2400,1372),'hood':('bg-hood',1920,1080)}[v]
+    ld='loading="eager" fetchpriority="high"' if eager else 'loading="eager"'
+    return f'<div class="hbg hbg-{v}" aria-hidden="true"><img src="img/{f}-1200.webp" srcset="img/{f}-800.webp 800w, img/{f}-1200.webp 1200w, img/{f}.webp {w}w" sizes="100vw" width="{w}" height="{h}" alt="" {ld} decoding="async"></div><div class="hshade" aria-hidden="true"></div>'
 def phone(keys,small=False,label='Job photos'):
     sl=''
     for i,k in enumerate(keys):
