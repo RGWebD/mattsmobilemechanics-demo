@@ -171,7 +171,7 @@ def compose(short=False,svc=None):
     tw=grp('town',[t for t,_,_ in TOWNS]+['Somewhere else'],'Where is it parked?')
     wh=grp('when',['As soon as possible','Later today','This week','Just a quote'],'When do you need us?')
     if short:
-        mid=f'<input type="hidden" name="svc" value="{svc}"><fieldset><label class="l" for="veh">Year, make &amp; model</label><input type="text" id="veh" name="veh" placeholder="e.g. 2015 Dodge Grand Caravan" autocomplete="off"></fieldset><fieldset><label class="l" for="note">What is it doing? Where is it parked?</label><textarea id="note" name="note" placeholder="Where it is and what it’s doing…"></textarea></fieldset>'
+        mid=f'<input type="hidden" name="svc" value="{svc}" data-label="{E(SBY[svc]["name"])}"><fieldset><label class="l" for="veh">Year, make &amp; model</label><input type="text" id="veh" name="veh" placeholder="e.g. 2015 Dodge Grand Caravan" autocomplete="off"></fieldset><fieldset><label class="l" for="note">What is it doing? Where is it parked?</label><textarea id="note" name="note" placeholder="Where it is and what it’s doing…"></textarea></fieldset>'
         ex=''
     else:
         mid=f'<fieldset><label class="l" for="veh">Year, make &amp; model</label><input type="text" id="veh" name="veh" placeholder="e.g. 2015 Dodge Grand Caravan" autocomplete="off"></fieldset><fieldset><label class="l" for="svc">What do you need?</label><select id="svc" name="svc">{opts}</select></fieldset><fieldset><label class="l" for="note">What is it doing? (noises, lights, symptoms)</label><textarea id="note" name="note" placeholder="Cranks but won’t start, battery light came on yesterday…"></textarea></fieldset>'

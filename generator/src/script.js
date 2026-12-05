@@ -66,7 +66,7 @@ $$('.rv-scroller').forEach(sc=>{const tr=$('.rv-track',sc);let paused=false,t;co
 /* ---- compose a text ---- */
 const cf=$('form.cmp');if(cf){const out=$('[data-out]'),sms=$('[data-sms]'),mail=$('[data-mail]');
  const q=new URLSearchParams(location.search).get('svc');const sel=cf.elements.svc;if(q&&sel&&sel.tagName==='SELECT'){sel.value=q}
- const build=()=>{const v=n=>(cf.elements[n]&&cf.elements[n].value||'').trim();let svc='';const se=cf.elements.svc;if(se&&se.value){svc=se.tagName==='SELECT'?se.options[se.selectedIndex].text:(document.querySelector('h1')||{}).textContent||''}
+ const build=()=>{const v=n=>(cf.elements[n]&&cf.elements[n].value||'').trim();let svc='';const se=cf.elements.svc;if(se&&se.value){svc=se.tagName==='SELECT'?se.options[se.selectedIndex].text:se.dataset.label||''}
   const town=v('town'),when=v('when');
   let s='Hi Matt\u2019s! ';s+=v('veh')?`My ${v('veh')}`:'My vehicle';s+=svc&&svc!=='Not sure yet'?` needs help with: ${svc.toLowerCase()}.`:' needs a look.';
   if(v('note'))s+=` ${v('note')}`;if(town)s+=`\nWhere: ${town}`;if(when)s+=`\nWhen: ${when}`;if(v('phone'))s+=`\nCall or text me back at ${v('phone')}.`;if(v('name'))s+=`\n\u2014 ${v('name')}`;return s};
