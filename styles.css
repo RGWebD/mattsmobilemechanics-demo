@@ -103,8 +103,6 @@ p{margin:0 0 1em}
 .slides{position:relative;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#cfcac2}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .5s,transform 5.5s linear}
 .slides img.on{opacity:1;transform:scale(1)}
-.cap{display:block;padding:6px 8px 4px;font:600 12px/1.2 var(--fb)}
-.cap small{display:block;font:500 10px/1.3 var(--fm);color:var(--st2);margin-top:2px}
 .typing{align-self:flex-start;background:#E6E3DD;border-radius:18px;padding:10px 14px;display:flex;gap:4px;opacity:0;transition:opacity .2s}
 .typing.on{opacity:1}.typing i{width:7px;height:7px;border-radius:50%;background:#8A9099;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-4px);opacity:.5}}
@@ -296,7 +294,6 @@ blockquote.rq{margin:0;padding:18px 20px;border-radius:24px;border-top-left-radi
 .roll button{border:0;padding:0;background:#ddd;cursor:zoom-in;aspect-ratio:1;overflow:hidden;position:relative;border-radius:6px}
 .roll button img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .roll button:hover img{transform:scale(1.06)}
-.roll button span{position:absolute;left:8px;bottom:8px;font:600 11px/1.2 var(--fm);background:rgba(16,19,24,.7);color:#fff;padding:5px 8px;border-radius:10px;text-align:left}
 .tlb{position:fixed;inset:0;z-index:200;background:rgba(10,12,15,.94);display:grid;grid-template-rows:auto 1fr auto;padding:16px}
 .tlb .bar{display:flex;justify-content:space-between;align-items:center;color:#fff;font:600 13px/1 var(--fm)}
 .tlb button{background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
@@ -406,3 +403,5 @@ blockquote.rq{margin:0;padding:18px 20px;border-radius:24px;border-top-left-radi
 .rv-track{padding-inline:max(20px,calc((100vw - 1200px)/2));scroll-padding-inline:max(20px,calc((100vw - 1200px)/2))}
 .phone.sm .msg.ph{width:90%}
 .radar .sweep{background:conic-gradient(from 0deg at 28.3% 50%,rgba(25,179,166,.35),transparent 25%);transform-origin:28.3% 50%}
+
+.msg.ph{padding:3px}.msg.ph .slides{border-radius:16px}

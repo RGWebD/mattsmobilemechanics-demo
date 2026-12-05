@@ -73,7 +73,7 @@ def photos_page():
     items=''
     for k,tag in [r for r in ROLL if r[0] not in ('corvette','porsche')]:
         f,alt,cap,w,h=P[k]
-        items+=f'<button type="button" data-full="img/{f}.webp" data-cap="{E(cap)}" data-tag="{tag}">{img(k,sizes="(max-width:700px) 50vw, 25vw")}<span>{E(cap)}</span></button>'
+        items+=f'<button type="button" data-full="img/{f}.webp" data-tag="{tag}" aria-label="{E(alt)}">{img(k,sizes="(max-width:700px) 50vw, 25vw")}</button>'
     fl=''.join(f'<button class="btn lt" type="button" data-filter="{t}" aria-pressed="{str(t=="all").lower()}" style="min-height:42px">{n}</button>' for t,n in [('all','All'),('brakes','Brakes'),('suspension','Suspension'),('electrical','Electrical'),('engine','Engine'),('maintenance','Maintenance'),('roadside','Workplace & roadside'),('makes','Makes we’ve worked on')])
     jobs=''.join(f'<div class="job" data-r><span class="ni">{IC["wrench"]}</span><div><b>{E(v)}</b><small>{E(t)}</small><p>{E(d)}</p></div></div>' for v,t,d in JOBS)
     b=phero('Camera roll','Real jobs. Real driveways.','From a 2014 Porsche Cayenne to a classic Chevy, here’s the work, right where it happened.',['corvette','porsche'],cr)

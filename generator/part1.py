@@ -118,12 +118,11 @@ def phone(keys,small=False,label='Job photos'):
     sl=''
     for i,k in enumerate(keys):
         f,alt,cap,w,h=P[k]
-        sl+=f'<img class="{"on" if i==0 else ""}" src="img/{f}-800.webp" width="{w}" height="{h}" alt="{E(alt)}" data-cap="{E(cap)}" data-sub="Photo · {E(cap)}" {"loading=\"eager\" fetchpriority=\"high\"" if i==0 else "loading=\"lazy\""} decoding="async">'
-    c0=P[keys[0]][2]
+        sl+=f'<img class="{"on" if i==0 else ""}" src="img/{f}-800.webp" width="{w}" height="{h}" alt="{E(alt)}" {"loading=\"eager\" fetchpriority=\"high\"" if i==0 else "loading=\"lazy\""} decoding="async">'
     ctl='' if len(keys)<2 else f'<div class="pctl"><button type="button" data-pnav="-1" aria-label="Previous photo">{IC["up"]}</button><button type="button" data-pnav="1" aria-label="Next photo">{IC["down"]}</button></div>'
     return f'''<div class="phone{' sm' if small else ''}" data-phone role="region" aria-roledescription="carousel" aria-label="{E(label)}"><div class="scr">
 <div class="sbar"><span data-clock>8:00</span><span class="isl"></span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
 <div class="chd"><img src="img/emblem.svg" alt=""><b>Matt’s Mobile Mechanics</b><small>{E(label)}</small></div>
-<div class="thread"><div class="msg in">We come to you. Here’s a few from the road:</div><div class="msg ph"><div class="slides">{sl}</div><span class="cap"><span data-cap aria-live="polite">{E(c0)}</span><small data-capsub>Photo · {E(c0)}</small></span></div><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="thread"><div class="msg in">We come to you. Here’s a few from the road:</div><div class="msg ph"><div class="slides">{sl}</div></div><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <div class="cbar"><span>Text Matt’s…</span><a href="{SMS}" aria-label="Text {PHONE}">{IC["send"]}</a></div>
 </div></div>{ctl}'''

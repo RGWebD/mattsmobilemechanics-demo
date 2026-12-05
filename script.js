@@ -49,8 +49,8 @@ function odoBuild(el){if(el._b)return;el._b=1;const v=el.dataset.odo;el.setAttri
 $$('[data-odo]').forEach(odoBuild);
 function odoGo(root){const els=root.matches&&root.matches('[data-odo]')?[root]:$$('[data-odo]',root);els.forEach(el=>{const v=el.dataset.odo;let k=0;$$('.d>span',el).forEach((col,i)=>{});const ds=[...v].filter(c=>/\d/.test(c));$$('.d>span',el).forEach((col,i)=>{const n=+ds[i];col.style.transitionDelay=(RM?0:i*120)+'ms';col.style.transform=`translateY(-${n}em)`})})}
 /* ---- phone slideshow prop ---- */
-$$('[data-phone]').forEach(ph=>{const imgs=$$('.slides img',ph),cap=$('[data-cap]',ph),sub=$('[data-capsub]',ph),ty=$('.typing',ph);if(imgs.length<2)return;let i=0,timer=null,paused=false;
- const show=n=>{i=(n+imgs.length)%imgs.length;const im=imgs[i];im.loading='eager';imgs.forEach(x=>x.classList.toggle('on',x===im));if(cap)cap.textContent=im.dataset.cap;if(sub)sub.textContent=im.dataset.sub||''};
+$$('[data-phone]').forEach(ph=>{const imgs=$$('.slides img',ph),ty=$('.typing',ph);if(imgs.length<2)return;let i=0,timer=null,paused=false;
+ const show=n=>{i=(n+imgs.length)%imgs.length;const im=imgs[i];im.loading='eager';imgs.forEach(x=>x.classList.toggle('on',x===im))};
  const go=d=>{if(RM||!ty){show(i+d);return}ty.classList.add('on');setTimeout(()=>{ty.classList.remove('on');show(i+d)},650)};
  const sched=()=>{clearInterval(timer);if(!RM)timer=setInterval(()=>{if(!paused&&!document.hidden)go(1)},5200)};
  $$('[data-pnav]',ph.closest('.phone-col')||ph).forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.pnav);sched()}));
@@ -83,7 +83,7 @@ $$('.roll').forEach(roll=>roll.addEventListener('click',e=>{const b=e.target.clo
 function open(items,i,from){if(!lb){lb=document.createElement('div');lb.className='tlb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Photo viewer');
  lb.innerHTML='<div class="bar"><span data-c></span><button type="button" data-x aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><figure><img alt=""><figcaption class="sr"></figcaption></figure><div class="nv"><button type="button" data-p aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-n aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div>';document.body.appendChild(lb)}
  lb.hidden=false;let k=i;const im=$('img',lb),c=$('[data-c]',lb),fc=$('figcaption',lb);
- const set=n=>{k=(n+items.length)%items.length;const b=items[k];im.src=b.dataset.full;im.alt=$('img',b).alt;c.textContent=`${k+1} / ${items.length} \u00b7 ${b.dataset.cap}`;fc.textContent=b.dataset.cap};set(k);
+ const set=n=>{k=(n+items.length)%items.length;const b=items[k];im.src=b.dataset.full;im.alt=$('img',b).alt;c.textContent=`${k+1} / ${items.length}`;fc.textContent=im.alt};set(k);
  const close=()=>{lb.hidden=true;im.removeAttribute('src');document.removeEventListener('keydown',kd);from&&from.focus()};
  const kd=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')set(k+1);if(e.key==='ArrowLeft')set(k-1);if(e.key==='Tab'){const f=$$('button',lb);const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}};
  document.addEventListener('keydown',kd);$('[data-x]',lb).onclick=close;$('[data-p]',lb).onclick=()=>set(k-1);$('[data-n]',lb).onclick=()=>set(k+1);lb.onclick=e=>{if(e.target===lb)close()};

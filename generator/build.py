@@ -118,13 +118,12 @@ def phone(keys,small=False,label='Job photos'):
     sl=''
     for i,k in enumerate(keys):
         f,alt,cap,w,h=P[k]
-        sl+=f'<img class="{"on" if i==0 else ""}" src="img/{f}-800.webp" width="{w}" height="{h}" alt="{E(alt)}" data-cap="{E(cap)}" data-sub="Photo · {E(cap)}" {"loading=\"eager\" fetchpriority=\"high\"" if i==0 else "loading=\"lazy\""} decoding="async">'
-    c0=P[keys[0]][2]
+        sl+=f'<img class="{"on" if i==0 else ""}" src="img/{f}-800.webp" width="{w}" height="{h}" alt="{E(alt)}" {"loading=\"eager\" fetchpriority=\"high\"" if i==0 else "loading=\"lazy\""} decoding="async">'
     ctl='' if len(keys)<2 else f'<div class="pctl"><button type="button" data-pnav="-1" aria-label="Previous photo">{IC["up"]}</button><button type="button" data-pnav="1" aria-label="Next photo">{IC["down"]}</button></div>'
     return f'''<div class="phone{' sm' if small else ''}" data-phone role="region" aria-roledescription="carousel" aria-label="{E(label)}"><div class="scr">
 <div class="sbar"><span data-clock>8:00</span><span class="isl"></span><span class="ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2" y="2" width="17" height="8" rx="1.5"/><rect x="23.5" y="4" width="2" height="4" rx="1"/></svg></span></div>
 <div class="chd"><img src="img/emblem.svg" alt=""><b>Matt’s Mobile Mechanics</b><small>{E(label)}</small></div>
-<div class="thread"><div class="msg in">We come to you. Here’s a few from the road:</div><div class="msg ph"><div class="slides">{sl}</div><span class="cap"><span data-cap aria-live="polite">{E(c0)}</span><small data-capsub>Photo · {E(c0)}</small></span></div><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="thread"><div class="msg in">We come to you. Here’s a few from the road:</div><div class="msg ph"><div class="slides">{sl}</div></div><div class="typing" aria-hidden="true"><i></i><i></i><i></i></div></div>
 <div class="cbar"><span>Text Matt’s…</span><a href="{SMS}" aria-label="Text {PHONE}">{IC["send"]}</a></div>
 </div></div>{ctl}'''
 import math
@@ -266,7 +265,7 @@ def photos_page():
     items=''
     for k,tag in [r for r in ROLL if r[0] not in ('corvette','porsche')]:
         f,alt,cap,w,h=P[k]
-        items+=f'<button type="button" data-full="img/{f}.webp" data-cap="{E(cap)}" data-tag="{tag}">{img(k,sizes="(max-width:700px) 50vw, 25vw")}<span>{E(cap)}</span></button>'
+        items+=f'<button type="button" data-full="img/{f}.webp" data-tag="{tag}" aria-label="{E(alt)}">{img(k,sizes="(max-width:700px) 50vw, 25vw")}</button>'
     fl=''.join(f'<button class="btn lt" type="button" data-filter="{t}" aria-pressed="{str(t=="all").lower()}" style="min-height:42px">{n}</button>' for t,n in [('all','All'),('brakes','Brakes'),('suspension','Suspension'),('electrical','Electrical'),('engine','Engine'),('maintenance','Maintenance'),('roadside','Workplace & roadside'),('makes','Makes we’ve worked on')])
     jobs=''.join(f'<div class="job" data-r><span class="ni">{IC["wrench"]}</span><div><b>{E(v)}</b><small>{E(t)}</small><p>{E(d)}</p></div></div>' for v,t,d in JOBS)
     b=phero('Camera roll','Real jobs. Real driveways.','From a 2014 Porsche Cayenne to a classic Chevy, here’s the work, right where it happened.',['corvette','porsche'],cr)
