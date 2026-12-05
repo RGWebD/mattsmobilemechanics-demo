@@ -1,5 +1,5 @@
 def seo():
-    pages=['index.html','services.html']+[f"services/{s['slug']}.html" for s in S]+['reviews.html','photos.html','service-area.html','contact.html']
+    pages=['index.html','services.html']+[f"services/{s['slug']}.html" for s in S]+['reviews.html','photos.html','service-area.html','about.html','contact.html']
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{BASE}{"" if p=="index.html" else p}</loc><lastmod>2026-12-05</lastmod></url>\n' for p in pages)+'</urlset>\n'
     open(OUT+'/sitemap.xml','w').write(sm)
     open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
@@ -9,7 +9,10 @@ def seo():
        '- Works on all makes and models: gas, diesel and hybrid vehicles, plus marine and small engines',
        '- Towns served: '+', '.join(t for t,_,_ in TOWNS),'- Counties served: '+', '.join(COUNTIES),'','## Services']
     for s in S: L.append(f"- [{s['name']}]({BASE}services/{s['slug']}.html): {s['short']}")
-    L+=['','## Pages',f'- [Home]({BASE})',f'- [All services]({BASE}services.html)',f'- [Reviews]({BASE}reviews.html)',f'- [Photos]({BASE}photos.html)',f'- [Service area]({BASE}service-area.html)',f'- [Contact]({BASE}contact.html)','']
+    L+=['','## Pages',f'- [Home]({BASE})',f'- [All services]({BASE}services.html)',f'- [Reviews]({BASE}reviews.html)',f'- [Photos]({BASE}photos.html)',f'- [Service area]({BASE}service-area.html)',f'- [About]({BASE}about.html)',f'- [Contact]({BASE}contact.html)','']
+    L+=['## How it works']+[f'{n}. {t}: {d}' for n,(t,d) in enumerate(ABOUT_STEPS,1)]+['','## Frequently asked questions']
+    for q,a in HOME_FAQ: L+=[f'**{q}**',md(a,True),'']
+    L+=['## Reviews',f'- Google rating {RATING} from {COUNT} reviews (see {BASE}reviews.html)','','## Contact',f'- Call or text {PHONE} · {EMAIL} · Open 8 AM to 12 AM, seven days a week','']
     open(OUT+'/llms.txt','w').write('\n'.join(L))
 def assets():
     os.makedirs(OUT+'/img',exist_ok=True)
@@ -33,7 +36,7 @@ if __name__=='__main__':
             if f=='.git': continue
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     os.makedirs(OUT,exist_ok=True); assets()
-    home(); services_hub()
+    home(); services_hub(); about_page()
     for i,s in enumerate(S): svc_page(i,s)
     reviews_page(); photos_page(); area_page(); contact_page(); nf_page(); seo()
     print('built',sum(len(f) for _,_,f in os.walk(OUT)),'files')

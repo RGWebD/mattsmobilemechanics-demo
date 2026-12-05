@@ -149,3 +149,22 @@ def rtext(k):
     if m in ('tail','mid'): t='…'+t
     if m in ('head','mid'): t=t+'…'
     return t
+
+# ---- AEO / on-page content (facts only) ----
+QNAME={'diagnostics':'car diagnostics','maintenance':'preventative maintenance','brakes':'brake repair','suspension':'suspension and steering repair','electrical':'electrical and battery work','engine':'engine repair','cooling':'cooling and A/C repair','roadside':'emergency roadside service'}
+KW={'diagnostics':'Mobile Diagnostics Crystal River FL','maintenance':'Mobile Maintenance Crystal River','brakes':'Mobile Brake Repair Crystal River','suspension':'Suspension Repair Crystal River FL','electrical':'Mobile Auto Electrical Crystal River','engine':'Mobile Engine Repair Crystal River','cooling':'Mobile A/C & Cooling Crystal River','roadside':'Roadside Assistance Crystal River FL'}
+TOWNLIST="Crystal River, Homosassa, Lecanto, Beverly Hills, Inverness and Citrus Springs"
+HOME_FAQ=[
+ ("How much does a mobile mechanic cost in Crystal River?","The cost depends on your vehicle, the repair and the parts it needs, so there is no single flat price. Call or text (352) 268-6477 with the year, make, model and what it is doing. Matt’s Mobile Mechanics gives transparent pricing upfront and sends a digital estimate straight to your phone."),
+ ("Does a mobile mechanic come to my house in Crystal River?","Yes. Matt’s Mobile Mechanics comes to your home, driveway, workplace or roadside in Crystal River and across Citrus County, including Homosassa, Lecanto, Beverly Hills, Inverness and Citrus Springs. You don’t need a tow or a shop visit. The repair happens where the vehicle is parked."),
+ ("What repairs can a mobile mechanic do at home?","Matt’s covers [diagnostics](services/diagnostics.html), [maintenance](services/maintenance.html), [brakes](services/brakes.html), [suspension and steering](services/suspension.html), [electrical and battery](services/electrical.html), [engine repair](services/engine.html), [cooling and A/C](services/cooling.html) and [emergency roadside help](services/roadside.html). Customers have had brakes, starters, water pumps, rack-and-pinion and A/C work done in their driveways."),
+ ("What hours is Matt’s Mobile Mechanics open?","We’re open 8 AM to 12 AM (midnight), seven days a week, weekends included. Call or text (352) 268-6477 any time in those hours and we’ll get back to you with a time and an estimate."),
+ ("What makes and models do you work on?","All of them. We work on gas, diesel and hybrid vehicles of any year, make and model, from Jaguar, Audi and BMW to Ford, Chevrolet, Jeep and Hyundai, plus marine engines and small engines."),
+ ("How do I pay a mobile mechanic?","Pay with Zelle, Cash App, cash, or a credit or debit card. We use professional automotive software to send your estimate and your invoice digitally, straight to your phone."),
+ ("Can I text a mechanic instead of calling?","Yes. Text (352) 268-6477 with the year, make and model, what the vehicle is doing and where it’s parked, or use the [quote form](#text) to write the text for you. You can also email service@mattsmechanics.com."),
+ ("Can you help if I’m stranded on the side of the road?","Yes. We do [roadside jump-starts, battery swaps and minor repairs](services/roadside.html) to get you moving again. Call (352) 268-6477 and tell us where you are. We work all day and into the night, every day of the week."),
+]
+def md(a,plain=False):
+    import re as _re
+    if plain: return _re.sub(r'\[([^\]]+)\]\([^)]+\)',r'\1',a)
+    return _re.sub(r'\[([^\]]+)\]\(([^)]+)\)',r'<a href="\2">\1</a>',a)

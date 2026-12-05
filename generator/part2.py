@@ -24,22 +24,25 @@ def screentime():
 <div class="bars" role="img" aria-label="Open 8 AM to 12 AM, Monday through Sunday">{ax}{bars}<div class="now"><em>Now</em></div></div><div style="height:30px"></div></div>'''
 def odo(v,label):
     return f'<div class="odo-c" data-odo-wrap><div class="odo" data-odo="{v}">{v}</div><span class="sr">{v} {E(label)}</span><small>{E(label)}</small></div>'
-def compose(pre=None):
-    sv=''.join(f'<label class="chip"><input type="checkbox" name="svc" value="{s["slug"]}" data-label="{E(s["name"])}"><span>{E(s["name"])}</span></label>' for s in S)
-    sv+='<label class="chip"><input type="checkbox" name="svc" value="unsure" data-label="Not sure yet"><span>Not sure yet</span></label>'
-    tw=''.join(f'<label class="chip"><input type="radio" name="town" value="{t}"><span>{t}</span></label>' for t,_,_ in TOWNS)+'<label class="chip"><input type="radio" name="town" value="Other"><span>Somewhere else</span></label>'
-    wh=''.join(f'<label class="chip"><input type="radio" name="when" value="{w}"><span>{w}</span></label>' for w in ['As soon as possible','Later today','This week','Just a quote'])
-    return f'''<div class="cmp-grid"><form class="cmp" novalidate aria-label="Write a text to Matt’s Mobile Mechanics">
-<fieldset><label class="l" for="veh">Year, make &amp; model</label><input type="text" id="veh" name="veh" placeholder="e.g. 2015 Dodge Grand Caravan" autocomplete="off"></fieldset>
-<fieldset><legend>What’s going on?</legend><div class="chips">{sv}</div></fieldset>
-<fieldset><label class="l" for="note">Anything else? (noises, lights, what it’s doing)</label><textarea id="note" name="note" placeholder="Cranks but won’t start, battery light came on yesterday…"></textarea></fieldset>
-<fieldset><legend>Where is it parked?</legend><div class="chips">{tw}</div><input type="text" name="where" aria-label="Street, business or landmark" placeholder="Street, business or landmark (optional)" style="margin-top:10px"></fieldset>
-<fieldset><legend>When?</legend><div class="chips">{wh}</div></fieldset>
-<fieldset style="margin:0"><label class="l" for="nm">Your name</label><input type="text" id="nm" name="name" autocomplete="name"></fieldset>
-</form>
+def compose(short=False,svc=None):
+    opts='<option value="">Choose a service</option>'+''.join(f'<option value="{x["slug"]}"{" selected" if x["slug"]==svc else ""}>{E(x["name"])}</option>' for x in S)+'<option value="unsure">Not sure yet</option>'
+    def grp(name,vals,legend):
+        return f'<fieldset class="qk"><legend>{legend}</legend><div class="chips" role="group" aria-label="{E(legend)}">'+''.join(f'<button type="button" class="qb" data-qk="{name}" data-val="{E(v)}" aria-pressed="false">{E(v)}</button>' for v in vals)+f'</div><input type="hidden" name="{name}"></fieldset>'
+    tw=grp('town',[t for t,_,_ in TOWNS]+['Somewhere else'],'Where is it parked?')
+    wh=grp('when',['As soon as possible','Later today','This week','Just a quote'],'When do you need us?')
+    if short:
+        mid=f'<input type="hidden" name="svc" value="{svc}"><fieldset><label class="l" for="veh">Year, make &amp; model</label><input type="text" id="veh" name="veh" placeholder="e.g. 2015 Dodge Grand Caravan" autocomplete="off"></fieldset><fieldset><label class="l" for="note">What is it doing? Where is it parked?</label><textarea id="note" name="note" placeholder="Where it is and what it’s doing…"></textarea></fieldset>'
+        ex=''
+    else:
+        mid=f'<fieldset><label class="l" for="veh">Year, make &amp; model</label><input type="text" id="veh" name="veh" placeholder="e.g. 2015 Dodge Grand Caravan" autocomplete="off"></fieldset><fieldset><label class="l" for="svc">What do you need?</label><select id="svc" name="svc">{opts}</select></fieldset><fieldset><label class="l" for="note">What is it doing? (noises, lights, symptoms)</label><textarea id="note" name="note" placeholder="Cranks but won’t start, battery light came on yesterday…"></textarea></fieldset>'
+        ex=tw+wh
+    return f'''<div class="cmp-grid"><form class="cmp" id="quote-form" action="mailto:{EMAIL}" method="post" enctype="text/plain" aria-label="Request a quote from Matt’s Mobile Mechanics">
+<div class="r2"><fieldset><label class="l" for="nm">Your name</label><input type="text" id="nm" name="name" autocomplete="name"></fieldset><fieldset><label class="l" for="ph">Phone number</label><input type="tel" id="ph" name="phone" autocomplete="tel" inputmode="tel" placeholder="(352) 555-0123"></fieldset></div>
+{mid}{ex}<button class="btn or bub xl" type="submit">{IC["text"]}<span>Request a quote by text</span></button>
+<p class="fine">Opens your phone’s messages with everything filled in, ready to send to {PHONE}.</p></form>
 <div class="preview"><div class="scr2"><div class="to">To: <b>Matt’s Mobile Mechanics</b> · {PHONE}</div><div class="msg out" data-out aria-live="polite">Hi Matt’s!</div><div class="dl">Ready to send</div></div>
-<div class="ctas"><a class="btn or bub xl" data-sms href="{SMS}">{IC["text"]}<span>Send as a text</span></a>{btn_call('lt xl','Or call')}</div>
-<p style="margin-top:14px;color:var(--st2);font-size:15px">Opens your phone’s messages with this filled in. Prefer email? <a data-mail href="mailto:{EMAIL}">Send it to {EMAIL}</a>.</p></div></div>'''
+<div class="ctas">{btn_call('lt xl','Or call now')}<a class="btn lt xl" data-mail href="mailto:{EMAIL}">{IC["mail"]}<span>Email it instead</span></a></div>
+<p style="margin-top:14px;color:var(--st2);font-size:15px">Open 8 AM to 12 AM, seven days a week. Prefer to talk? Call {PHONE}. <a data-sms href="{SMS}">Text without the form</a>.</p></div></div>'''
 PROC=[('l','01 · You','Call or text us',"Tell us the year, make and model, what it’s doing and where it’s parked. Fast response, transparent pricing upfront."),
       ('r','02 · Matt’s','Your estimate, by text',"We use professional automotive software to send digital estimates straight to your phone."),
       ('l','03 · You','Stay where you are',"Home, driveway, workplace or roadside. No need to bring your vehicle to a shop: we bring the repair to you."),

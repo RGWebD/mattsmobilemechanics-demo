@@ -30,7 +30,7 @@ status();setInterval(status,30000);
 const wdI={Mon:0,Tue:1,Wed:2,Thu:3,Fri:4,Sat:5,Sun:6}[et().wd];$$('.bars .bc').forEach((b,i)=>b.classList.toggle('today',i===wdI));
 /* ---- header: battery meter + mobile bar ---- */
 const mbar=$('.mbar');
-function onScroll(){const d=document.documentElement;const sp=Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight));d.style.setProperty('--sp',sp.toFixed(3));$$('[data-batt]').forEach(e=>e.textContent=Math.round(sp*100)+'%');if(mbar)mbar.classList.toggle('show',scrollY>420)}
+function onScroll(){const d=document.documentElement;const sp=Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight));d.style.setProperty('--sp',sp.toFixed(3));$$('[data-batt]').forEach(e=>e.textContent=Math.round(sp*100)+'%');if(mbar)mbar.classList.add('show')}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* ---- nav ---- */
 $$('.dd').forEach(dd=>{const b=$('.dd-btn',dd);b.addEventListener('click',e=>{e.stopPropagation();const o=!dd.classList.contains('open');dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
@@ -65,12 +65,15 @@ $$('.rv-scroller').forEach(sc=>{const tr=$('.rv-track',sc);let paused=false,t;co
  if(!RM){const vis=new IntersectionObserver(es=>es.forEach(e=>{clearInterval(t);if(e.isIntersecting)t=setInterval(()=>{if(!paused&&!document.hidden)step(1)},6500)}));vis.observe(sc)}});
 /* ---- compose a text ---- */
 const cf=$('form.cmp');if(cf){const out=$('[data-out]'),sms=$('[data-sms]'),mail=$('[data-mail]');
- const q=new URLSearchParams(location.search).get('svc');if(q){const c=$(`input[name=svc][value="${CSS.escape(q)}"]`,cf);if(c)c.checked=true}
- const build=()=>{const v=n=>(cf.elements[n]&&cf.elements[n].value||'').trim();const svc=$$('input[name=svc]:checked',cf).map(x=>x.dataset.label);const town=($('input[name=town]:checked',cf)||{}).value||'';const when=($('input[name=when]:checked',cf)||{}).value||'';
-  let s='Hi Matt\u2019s! ';s+=v('veh')?`My ${v('veh')}`:'My vehicle';s+=svc.length?` needs help with: ${svc.join(', ').toLowerCase()}.`:' needs a look.';
-  if(v('note'))s+=` ${v('note')}`;if(town)s+=`\nWhere: ${town==='Other'?(v('where')||'(location)'):town}${town!=='Other'&&v('where')?' \u00b7 '+v('where'):''}`;if(when)s+=`\nWhen: ${when}`;if(v('name'))s+=`\n\u2014 ${v('name')}`;return s};
- const up=()=>{const s=build();out.textContent=s;sms.href=`sms:${TEL}?&body=${encodeURIComponent(s)}`;if(mail)mail.href=`mailto:service@mattsmechanics.com?subject=${encodeURIComponent('Service request')}&body=${encodeURIComponent(s)}`};
- cf.addEventListener('input',up);cf.addEventListener('change',up);cf.addEventListener('submit',e=>{e.preventDefault();location.href=sms.href});cf._build=build;up()}
+ const q=new URLSearchParams(location.search).get('svc');const sel=cf.elements.svc;if(q&&sel&&sel.tagName==='SELECT'){sel.value=q}
+ const build=()=>{const v=n=>(cf.elements[n]&&cf.elements[n].value||'').trim();let svc='';const se=cf.elements.svc;if(se&&se.value){svc=se.tagName==='SELECT'?se.options[se.selectedIndex].text:(document.querySelector('h1')||{}).textContent||''}
+  const town=v('town'),when=v('when');
+  let s='Hi Matt\u2019s! ';s+=v('veh')?`My ${v('veh')}`:'My vehicle';s+=svc&&svc!=='Not sure yet'?` needs help with: ${svc.toLowerCase()}.`:' needs a look.';
+  if(v('note'))s+=` ${v('note')}`;if(town)s+=`\nWhere: ${town}`;if(when)s+=`\nWhen: ${when}`;if(v('phone'))s+=`\nCall or text me back at ${v('phone')}.`;if(v('name'))s+=`\n\u2014 ${v('name')}`;return s};
+ const smsH=s=>`sms:${TEL}?&body=${encodeURIComponent(s)}`;
+ const up=()=>{const s=build();out.textContent=s;if(sms)sms.href=smsH(s);if(mail)mail.href=`mailto:service@mattsmechanics.com?subject=${encodeURIComponent('Service request')}&body=${encodeURIComponent(s)}`};
+ $$('.qb',cf).forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$(`.qb[data-qk="${b.dataset.qk}"]`,cf).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed',on?'true':'false');cf.elements[b.dataset.qk].value=on?b.dataset.val:'';up()}));
+ cf.addEventListener('input',up);cf.addEventListener('change',up);cf.addEventListener('submit',e=>{e.preventDefault();location.href=smsH(build())});cf._build=build;up()}
 /* ---- slide to call ---- */
 $$('.slide2call').forEach(s=>{const k=$('.knob',s);let x0=null,max=0,cur=0;
  k.addEventListener('pointerdown',e=>{x0=e.clientX-cur;max=s.clientWidth-k.offsetWidth-12;k.setPointerCapture(e.pointerId);e.preventDefault()});

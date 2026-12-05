@@ -39,7 +39,7 @@ def img(key,cls='',eager=False,sizes='(max-width:700px) 90vw, 40vw',extra=''):
     f,alt,cap,w,h=P[key]
     ld='loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img class="{cls}" src="img/{f}-800.webp" srcset="img/{f}-800.webp 800w, img/{f}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{E(alt)}" {ld} decoding="async"{extra}>'
-NAV=[('services.html','Services'),('reviews.html','Reviews'),('photos.html','Photos'),('service-area.html','Service Area'),('contact.html','Contact')]
+NAV=[('services.html','Services'),('reviews.html','Reviews'),('photos.html','Photos'),('service-area.html','Service Area'),('about.html','About'),('contact.html','Contact')]
 def header(cur):
     dd=''.join(f'<a href="services/{s["slug"]}.html"><span class="ico" style="{icostyle(i)}">{IC[s["icon"]]}</span><span><b>{E(s["name"])}</b><small>{E(s["short"])}</small></span></a>' for i,s in enumerate(S))
     links=''
@@ -53,7 +53,7 @@ def header(cur):
 <header class="hd"><div class="wrap"><a class="brand" href="index.html" aria-label="{E(NAME)} home"><img src="img/emblem-light.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a>
 <nav class="nav" aria-label="Main">{links}</nav>
 <div class="hd-r"><span class="status" data-status>Open 8 AM–12 AM</span><span class="batt" aria-hidden="true"><i><b></b></i><span data-batt>0%</span></span>{btn_text('lt t','Text')}{btn_call('or','Call')}<button class="mtog" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu">{IC["menu"]}</button></div></div></header>
-<nav class="mnav" id="mnav" aria-label="Mobile"><a href="index.html">Home</a><button class="acc" type="button" aria-expanded="false">Services ▾</button><div class="sub" hidden><a href="services.html">All services</a>{msub}</div><a href="reviews.html">Reviews</a><a href="photos.html">Photos</a><a href="service-area.html">Service Area</a><a href="contact.html">Contact</a><div class="ctas">{btn_call()}{btn_text()}</div><p class="status" data-status style="margin-top:14px">Open 8 AM–12 AM</p></nav>'''
+<nav class="mnav" id="mnav" aria-label="Mobile"><a href="index.html">Home</a><button class="acc" type="button" aria-expanded="false">Services ▾</button><div class="sub" hidden><a href="services.html">All services</a>{msub}</div><a href="reviews.html">Reviews</a><a href="photos.html">Photos</a><a href="service-area.html">Service Area</a><a href="about.html">About</a><a href="contact.html">Contact</a><div class="ctas">{btn_call()}{btn_text()}</div><p class="status" data-status style="margin-top:14px">Open 8 AM–12 AM</p></nav>'''
 def icostyle(i):
     pal=[('#FF7A45','#E03C0A'),('#F7F5F1','#C9C3B8'),('#2A303A','#101318'),('#2EC4B6','#14877D'),('#3BDB86','#1E9E5A'),('#8A9099','#4A5059'),('#5AB8F0','#1C6FB0'),('#FF5A5F','#C81E2B')]
     a,b=pal[i%8]; col='color:#101318;' if i==1 else ''
@@ -69,10 +69,10 @@ def footer():
 <footer class="ft"><div class="wrap"><div class="cols">
 <div class="fb"><a class="brand" href="index.html"><img src="img/emblem.svg" alt="" width="44" height="44"><span><b>MATT’S</b><small>MOBILE MECHANICS</small></span></a><p style="margin-top:16px">Mobile diagnostics and auto repair that come to your home, driveway, workplace or roadside across Crystal River and Citrus County, Florida.</p><p>Based in Crystal River, FL {ZIP}</p></div>
 <div><h4>Services</h4><ul>{sv}</ul></div>
-<div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">All services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="photos.html">Photos</a></li><li><a href="service-area.html">Service area</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">All services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="photos.html">Photos</a></li><li><a href="service-area.html">Service area</a></li><li><a href="about.html">About Matt’s</a></li><li><a href="contact.html">Contact</a></li><li><a href="{{QH}}">Request a quote</a></li></ul></div>
 <div><h4>Call or text</h4><a class="big" href="{TELH}">{PHONE}</a><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p>Open every day<br>8:00 AM – 12:00 AM</p><p>Zelle · Cash App · Cash · Credit &amp; debit</p><p><a href="{GMAPS}" rel="noopener">Find us on Google Maps</a></p></div>
 </div><div class="legal"><span>© <span data-year>2026</span> {E(LEGAL)}. Crystal River, Florida.</span><span>psst… type “wrench”</span></div></div></footer>
-<div class="mbar">{btn_call('or','Call')}{btn_text('lt','Text')}</div>
+<div class="mbar" role="region" aria-label="Call, text or request a quote">{btn_call('or','Call')}{btn_text('lt','Text')}<a class="btn lt" href="{{QH}}"><span>Quote</span></a></div>
 <div class="demo">Design preview by RGWebD <button type="button" aria-label="Dismiss design preview label">×</button></div>'''
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">'
 def biz():
@@ -81,15 +81,25 @@ def biz():
      "address":{"@type":"PostalAddress","addressLocality":CITY,"addressRegion":REGION,"postalCode":ZIP,"addressCountry":"US"},
      "areaServed":[{"@type":"City","name":t+", FL"} for t,_,_ in TOWNS]+[{"@type":"AdministrativeArea","name":c+", FL"} for c in COUNTIES],
      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:59"}],
-     "paymentAccepted":"Zelle, Cash App, Cash, Credit Card, Debit Card","sameAs":[GMAPS],
+     "paymentAccepted":"Zelle, Cash App, Cash, Credit Card, Debit Card","currenciesAccepted":"USD","sameAs":[GMAPS],"hasMap":GMAPS,
+     "description":"Mobile mechanic based in Crystal River, Florida. Diagnostics, maintenance and repair at the customer's home, driveway, workplace or roadside across Citrus County. Open 8 AM to 12 AM, seven days a week.",
+     "slogan":"We come to you.","knowsAbout":[s['name'] for s in S]+["All makes and models","Gas, diesel and hybrid vehicles","Marine engines","Small engines"],
+     "contactPoint":[{"@type":"ContactPoint","telephone":"+1-352-268-6477","contactType":"customer service","email":EMAIL,"areaServed":"US-FL","hoursAvailable":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"23:59"}}],
+     "hasOfferCatalog":{"@type":"OfferCatalog","name":"Mobile auto repair services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s['name'],"url":BASE+f"services/{s['slug']}.html"}} for s in S]},
      "aggregateRating":{"@type":"AggregateRating","ratingValue":RATING,"reviewCount":COUNT,"bestRating":"5","worstRating":"1"}}
-def page(path,title,desc,body,cur='',ld=None,cta=("Broke down? Text us.","Tell us the year, make and model, what it’s doing and where it’s parked. We’ll take it from there."),crumbs=None,home=False):
+def page(path,title,desc,body,cur='',ld=None,cta=("Broke down? Text us.","Tell us the year, make and model, what it’s doing and where it’s parked. We’ll take it from there."),crumbs=None,home=False,ptype='WebPage'):
+    assert 30<=len(title)<=64,(path,len(title),title)
+    assert 70<=len(desc)<=160,(path,len(desc),desc)
     depth=path.count('/'); pre='../'*depth
     canon=BASE+('' if path=='index.html' else path)
-    graph=[biz()]
+    graph=[biz(),{"@type":"WebSite","@id":BASE+"#website","name":NAME,"url":BASE,"publisher":{"@id":BASE+"#business"},"inLanguage":"en-US"}]
+    wp={"@type":ptype,"@id":canon+"#webpage","url":canon,"name":title,"description":desc,"inLanguage":"en-US","isPartOf":{"@id":BASE+"#website"},"about":{"@id":BASE+"#business"},"primaryImageOfPage":{"@type":"ImageObject","url":BASE+"img/og.jpg"},"dateModified":"2026-12-05"}
+    if 'class=\"answer\"' in body or 'class="answer"' in body: wp["speakable"]={"@type":"SpeakableSpecification","cssSelector":[".answer","h1"]}
+    graph.append(wp)
     if crumbs: graph.append({"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+(u if u!='index.html' else '')} for i,(n,u) in enumerate(crumbs)]})
     if ld: graph+=ld
-    f=footer().replace('{CTA}',E(cta[0])).replace('{CTASUB}',E(cta[1]))
+    qh='#text' if (path in ('index.html','contact.html','service-area.html') or (path.startswith('services/'))) else 'contact.html#text'
+    f=footer().replace('{CTA}',E(cta[0])).replace('{CTASUB}',E(cta[1])).replace('{QH}',qh)
     intro=''
     if home:
         intro=f'<div class="lock" hidden aria-hidden="true"><button class="sk" type="button">Skip</button><div class="lt">8:00</div><div class="ld"></div><div class="ln"><img src="img/emblem.svg" alt=""><b>MATT’S MOBILE MECHANICS <small>now</small></b><span>We come to you. Call or text {PHONE}.</span></div><div class="sw"></div></div>'
@@ -100,9 +110,11 @@ def page(path,title,desc,body,cur='',ld=None,cta=("Broke down? Text us.","Tell u
 {FONTS}<link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{J({"@context":"https://schema.org","@graph":graph})}</script></head>
 <body>{intro}{header(cur)}<main id="main">{body}</main>{f}<script src="script.js" defer></script></body></html>'''
+    h=h.replace('href="index.html"','href="__HOME__"')
     if depth:
         h=re.sub(r'(href|src)="(?!https?:|#|mailto:|tel:|sms:|data:|\.\./|/)([^"]+)"',lambda m:f'{m.group(1)}="{pre}{m.group(2)}"',h)
         h=re.sub(r'srcset="([^"]+)"',lambda m:'srcset="'+', '.join(pre+x.strip() for x in m.group(1).split(','))+'"',h)
+    h=re.sub(r'href="(?:\.\./)*__HOME__"','href="'+(pre or './')+'"',h)
     os.makedirs(os.path.dirname(os.path.join(OUT,path)) or OUT,exist_ok=True)
     open(os.path.join(OUT,path),'w').write(h)
 def crumbs_html(cr):
